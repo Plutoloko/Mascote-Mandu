@@ -192,14 +192,49 @@ def build_icon_contorno():
 
 
 # ==============================================================================
-# 3. SPLASHSCREEN DA KAKTU (Fiel a identidade visual do splash original!)
-#    - Halo circular pessego/dourado suave (#FFC57A) atras da planta (assinatura do splash original!)
-#    - Nosso vaso terracota + cacto Mandacaru (sem rosto/bracos/pernas) + nossa flor
-#    - Sequencia: halo + vaso -> cacto brota da terra -> bracinhos -> flor desabrocha -> pausa -> loop infinito!
-#    - Fundo 100% transparente no .json (o app escolhe o fundo verde #00CA9D, claro ou escuro)
+# 3. SPLASHSCREEN DA KAKTU (Ritmo, curvas spring e ordem EXATAS do splash original!)
+#    Timing original (30 fps):
+#      0 ->  20 : Vaso entra com spring bounce (i.y = 1.773)
+#     30 ->  50 : Tronco do cacto brota da terra com spring bounce (i.y = 1.615)
+#     49 ->  64 : Braco esquerdo do cacto surge com spring bounce (i.y = 1.461)
+#     61 ->  76 : Braco direito do cacto surge com spring bounce (i.y = 1.461)
+#     77 ->  92 : Flor Mandacaru surge com spring bounce (i.y = 1.461)
+#     97 -> 112 : GRAND FINALE — Aura pessego (#FDCB8C) abre atras com spring bounce!
+#    112 -> 136 : Pausa elegante exibindo a marca completa
+#    136 -> 160 : Recolhimento suave reverso para LOOP INFINITO perfeito!
 # ==============================================================================
+def spring_pop_scale(t_in_0, t_in_1, t_out_0, t_out_1, op, overshoot_y=1.461, end_s=100):
+    """Replica exatamente a curva spring elástica (overshoot) do splash original + fechamento suave p/ loop."""
+    kfs = []
+    if t_in_0 > 0:
+        kfs.append({"t": 0, "s": [0, 0, 100], "o": {"x": [0.333, 0.333, 0.333], "y": [0, 0, 0]}, "i": {"x": [0.667, 0.667, 0.667], "y": [1, 1, 1]}})
+    kfs.extend([
+        {"t": t_in_0, "s": [0, 0, 100], "o": {"x": [0.333, 0.333, 0.333], "y": [0, 0, 0]}, "i": {"x": [0.373, 0.373, 0.667], "y": [overshoot_y, overshoot_y, 1]}},
+        {"t": t_in_1, "s": [end_s, end_s, 100], "o": {"x": [0.333, 0.333, 0.333], "y": [0, 0, 0]}, "i": {"x": [0.667, 0.667, 0.667], "y": [1, 1, 1]}},
+        {"t": t_out_0, "s": [end_s, end_s, 100], "o": {"x": [0.55, 0.55, 0.55], "y": [0, 0, 0]}, "i": {"x": [0.85, 0.85, 0.85], "y": [1, 1, 1]}},
+        {"t": t_out_1, "s": [0, 0, 100], "o": {"x": [0.333, 0.333, 0.333], "y": [0, 0, 0]}, "i": {"x": [0.667, 0.667, 0.667], "y": [1, 1, 1]}},
+    ])
+    if t_out_1 < op:
+        kfs.append({"t": op, "s": [0, 0, 100]})
+    else:
+        # ultimo keyframe sem tangentes
+        kfs[-1] = {"t": op, "s": [0, 0, 100]}
+    return {"a": 1, "k": kfs}
+
+def original_aura_bezier(cx=252.0, cy=224.0, sc=1.28):
+    """Curva Bezier organica EXATA de 5 pontos extraida da camada 'background' do JSON original!"""
+    orig_v = [[27.965, 137.299], [114.333, -46.865], [-47.161, -126.671], [-114.332, 54.37], [-62.239, 114.919]]
+    orig_i = [[-35.148, 16.461], [20.745, 72.893], [57.842, -27.09], [-20.746, -72.894], [-18.413, -15.87]]
+    orig_o = [[57.843, -27.094], [-20.745, -72.893], [-57.842, 27.095], [8.138, 28.597], [28.523, 24.582]]
+    return {
+        "v": [[round(cx + x * sc, 2), round(cy + y * sc, 2)] for x, y in orig_v],
+        "i": [[round(x * sc, 2), round(y * sc, 2)] for x, y in orig_i],
+        "o": [[round(x * sc, 2), round(y * sc, 2)] for x, y in orig_o],
+        "c": True,
+    }
+
 def build_splashscreen_lottie():
-    op = 120  # 4.0s a 30 fps, loop infinito suave!
+    op = 160  # ~5.3s a 30 fps (0..136 identico ao original + 136..160 fechamento suave p/ loop infinito!)
     flower_map = mp.load_flower_catalog(REPO_ROOT)
     flor_shapes = flower_map["mandacaru_original"]
 
@@ -262,60 +297,41 @@ def build_splashscreen_lottie():
         mp.shape_stroke(c_right, mp.C_INK, 5.0, nm="crs"),
     ]
 
-    # Halo oval vertical pessego/dourado suave atras do cacto & vaso — fiel ao splash original!
-    halo_circle = mp.ellipse_path(256, 238, 170, 198)
-    halo_scale = mp.kf_vec([
-        (0, [0, 0]), (16, [104, 104]), (24, [100, 100]),
-        (80, [102, 102]), (104, [100, 100]), (112, [104, 104]), (120, [0, 0]),
-    ])
-    halo_layer = mp.make_layer(98, "halo_sol", op, [mp.shape_fill(halo_circle, "#FFC578", nm="halo")], anchor=(256, 238), scale=halo_scale)
+    # Controlador geral centralizado (escala fixa 90% p/ folga generosa no spring bounce sem nunca cortar!)
+    stage_ctrl = mp.make_null(100, "stage_ctrl", op, anchor=(254, 404), pos=[254, 434], scale=[90, 90])
 
-    # Planta + Vaso centralizados harmonicamente sobre o halo (escala 94% p/ margem generosa sem cortes!)
-    root_ctrl = mp.make_null(100, "root_ctrl", op, anchor=(254, 404), pos=[254, 434], scale=mp.kf_vec([
-        (0, [0, 0]), (14, [100, 88]), (20, [92, 96]), (25, [94, 94]),
-        (104, [94, 94]), (110, [99, 89]), (120, [0, 0]),
-    ]))
+    # 1. Vaso (0 -> 20, spring i.y = 1.773 — exatamente como no original!)
+    pot_scale = spring_pop_scale(0, 20, 148, 160, op, overshoot_y=1.773)
+    pot_ctrl = mp.make_null(101, "pot_ctrl", op, anchor=(254, 340), scale=pot_scale, parent=100)
 
-    # Tronco central brota de dentro da terra (pivo 254, 250)
-    body_scale = mp.kf_vec([
-        (0, [25, 0]), (20, [25, 0]), (36, [95, 107]), (43, [102, 98]), (48, [100, 100]),
-        (96, [100, 100]), (100, [103, 97]), (110, [25, 0]), (120, [25, 0]),
-    ])
-    body_opa = mp.kf_1d([(0, 0), (19, 0), (22, 100), (108, 100), (110, 0), (120, 0)])
+    # 2. Tronco central do cacto (30 -> 50, spring i.y = 1.615, ancora na linha da terra 254, 250!)
+    body_scale = spring_pop_scale(30, 50, 144, 155, op, overshoot_y=1.615)
+    # 3. Braco esquerdo (49 -> 64, spring i.y = 1.461)
+    left_scale = spring_pop_scale(49, 64, 141, 151, op, overshoot_y=1.461)
+    # 4. Braco direito (61 -> 76, spring i.y = 1.461)
+    right_scale = spring_pop_scale(61, 76, 140, 150, op, overshoot_y=1.461)
+    # 5. Flor Mandacaru (77 -> 92, spring i.y = 1.461)
+    flor_scale = spring_pop_scale(77, 92, 137, 147, op, overshoot_y=1.461)
+    # 6. GRAND FINALE — Curva Bezier organica EXATA do JSON original (#FDCB8C) abre atras (97 -> 112)!
+    halo_organic = original_aura_bezier(cx=252.0, cy=224.0, sc=1.28)
+    halo_scale = spring_pop_scale(97, 112, 134, 145, op, overshoot_y=1.461)
+    halo_layer = mp.make_layer(98, "background", op, [mp.shape_fill(halo_organic, "#FDCB8C", nm="aura")], anchor=(252, 224), scale=halo_scale)
 
-    # Bracinhos desabrocham em sequencia suave
-    left_scale = mp.kf_vec([
-        (0, [0, 0]), (32, [0, 0]), (45, [108, 108]), (51, [100, 100]),
-        (93, [100, 100]), (103, [0, 0]), (120, [0, 0]),
-    ])
-    right_scale = mp.kf_vec([
-        (0, [0, 0]), (38, [0, 0]), (51, [108, 108]), (57, [100, 100]),
-        (92, [100, 100]), (102, [0, 0]), (120, [0, 0]),
-    ])
-
-    # Flor Mandacaru desabrocha e respira no topo
-    flor_scale = mp.kf_vec([
-        (0, [0, 0]), (52, [0, 0]), (66, [115, 115]), (73, [96, 96]), (78, [100, 100]),
-        (86, [104, 104]), (92, [100, 100]), (101, [0, 0]), (120, [0, 0]),
-    ])
-    flor_rot = mp.kf_1d([
-        (0, -32), (52, -32), (67, 7), (74, 0), (85, 4), (92, 0), (101, -24), (120, -32),
-    ])
-
-    # Sombra discreta no chao (12% opacidade -> funciona no verde, no branco e no escuro!)
-    sh_shadow = [mp.shape_fill(mp.ellipse_path(254, 438, 84, 12), mp.C_INK, opacity=12, nm="sombra")]
-    shadow_sc = mp.kf_vec([(0, [0, 0]), (16, [104, 100]), (24, [100, 100]), (104, [100, 100]), (120, [0, 0])])
+    # Sombra discreta no chao acompanhando o vaso
+    sh_shadow = [mp.shape_fill(mp.ellipse_path(254, 438, 82, 12), mp.C_INK, opacity=12, nm="sombra")]
+    shadow_sc = spring_pop_scale(0, 20, 148, 160, op, overshoot_y=1.25)
 
     layers = [
-        mp.make_layer(10, "flor", op, flor_shapes, anchor=mp.DAISY_ANCHOR, scale=flor_scale, rot=flor_rot, parent=100, already_lottie_order=True),
-        mp.make_layer(7, "vaso_borda", op, mp.shapes_pot_rim(), anchor=(254, 270), parent=100),
+        mp.make_layer(10, "flor", op, flor_shapes, anchor=mp.DAISY_ANCHOR, scale=flor_scale, parent=100, already_lottie_order=True),
+        mp.make_layer(7, "vaso_borda", op, mp.shapes_pot_rim(), anchor=(254, 270), parent=101),
         mp.make_layer(6, "cacto_braco_dir", op, sh_right, anchor=(296, 174), scale=right_scale, parent=100),
-        mp.make_layer(5, "cacto_corpo", op, sh_body, anchor=(254, 250), scale=body_scale, opacity=body_opa, parent=100),
+        mp.make_layer(5, "cacto_corpo", op, sh_body, anchor=(254, 250), scale=body_scale, parent=100),
         mp.make_layer(4, "cacto_braco_esq", op, sh_left, anchor=(190, 212), scale=left_scale, parent=100),
-        mp.make_layer(3, "vaso_corpo", op, mp.shapes_pot_body(), anchor=(254, 330), parent=100),
+        mp.make_layer(3, "vaso_corpo", op, mp.shapes_pot_body(), anchor=(254, 330), parent=101),
         halo_layer,
         mp.make_layer(99, "sombra_chao", op, sh_shadow, anchor=(254, 438), scale=shadow_sc),
-        root_ctrl,
+        pot_ctrl,
+        stage_ctrl,
     ]
 
     doc = mp.build_lottie_doc("kaktu_splashscreen", op, layers)
