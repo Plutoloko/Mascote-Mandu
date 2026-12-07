@@ -64,6 +64,15 @@ CATALOG = [
         "dur": "4,0s",
     },
     {
+        "id": "chuva_guardachuva",
+        "title": "Chuva (Mandacaru & Guarda-Chuva)",
+        "cat": "luminosidade",
+        "catLabel": "☀️ Luminosidade & Clima",
+        "desc": "Mandú caminha alegre sem flor; quando a flor nasce (sinal de chuva!), ele abre o guarda-chuva e segue feliz na chuva leve.",
+        "path": "lottie/luminosidade/kaktu_chuva_guardachuva.json",
+        "dur": "6,0s",
+    },
+    {
         "id": "sede_agua",
         "title": "Lembrete de Rega (Sede)",
         "cat": "cuidados",

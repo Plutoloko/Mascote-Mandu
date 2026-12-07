@@ -317,11 +317,18 @@ def build_splashscreen_lottie():
     halo_scale = spring_pop_scale(97, 112, 134, 145, op, overshoot_y=1.461)
     halo_layer = mp.make_layer(98, "background", op, [mp.shape_fill(halo_organic, "#FDCB8C", nm="aura")], anchor=(252, 224), scale=halo_scale)
 
+    # 7. Brilhinhos dourados saindo da flor no auge do finale (96 -> 132)!
+    sp1_sc = spring_pop_scale(96, 106, 120, 128, op, overshoot_y=1.35, end_s=112)
+    sp2_sc = spring_pop_scale(102, 112, 124, 132, op, overshoot_y=1.35, end_s=100)
+    sp1 = mp.make_layer(20, "brilho_1", op, [mp.shape_fill(mp.star4_path(346, 86, 11.5, 3.8), mp.C_GOLD, nm="s1")], anchor=(346, 86), scale=sp1_sc, parent=100)
+    sp2 = mp.make_layer(21, "brilho_2", op, [mp.shape_fill(mp.star4_path(358, 148, 8.5, 2.8), mp.C_GOLD, nm="s2")], anchor=(358, 148), scale=sp2_sc, parent=100)
+
     # Sombra discreta no chao acompanhando o vaso
     sh_shadow = [mp.shape_fill(mp.ellipse_path(254, 438, 82, 12), mp.C_INK, opacity=12, nm="sombra")]
     shadow_sc = spring_pop_scale(0, 20, 148, 160, op, overshoot_y=1.25)
 
     layers = [
+        sp1, sp2,
         mp.make_layer(10, "flor", op, flor_shapes, anchor=mp.DAISY_ANCHOR, scale=flor_scale, parent=100, already_lottie_order=True),
         mp.make_layer(7, "vaso_borda", op, mp.shapes_pot_rim(), anchor=(254, 270), parent=101),
         mp.make_layer(6, "cacto_braco_dir", op, sh_right, anchor=(296, 174), scale=right_scale, parent=100),
