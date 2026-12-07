@@ -1,0 +1,63 @@
+=====================================================================
+  KAKTU — PACOTE COMPLETO DO MASCOTE MANDACARU (LOTTIE + VÍDEO + IA)
+=====================================================================
+
+Olá! Aqui estão todos os arquivos oficiais do mascote Mandacaru da Kaktu,
+prontos para apresentar na empresa, integrar no app ou continuar em qualquer IA.
+
+---------------------------------------------------------------------
+1. PARA ASSISTIR E APRESENTAR AGORA (DÊ DUPLO CLIQUE!)
+---------------------------------------------------------------------
+- apresentacao_mascote_kaktu.html
+    Apresentação de 10 slides (16:9) com as animações Lottie rodando AO VIVO.
+    * Funciona 100% offline no Chrome ou Edge.
+    * Aperte F para Tela Cheia, use as setas <- -> para navegar.
+    * Aperte Ctrl+P (Paisagem + Gráficos de plano de fundo) para salvar em PDF.
+
+- apresentacao_mascote_kaktu.mp4
+    Vídeo de apresentação em Full HD (1920x1080) com o mascote Mandacaru
+    falando em português brasileiro (com sincronia labial, legendas e trilha).
+
+- kaktu_preview.html
+    Galeria interativa com as 4 animações Lottie e botão de Modo Claro/Escuro.
+
+- apresentacao_mascote_kaktu.md
+    Roteiro de fala slide a slide (cola para a reunião + respostas técnicas).
+
+---------------------------------------------------------------------
+2. ARQUIVOS PRONTOS PARA O APP DA KAKTU (LOTTIE 100% VETORIAL)
+---------------------------------------------------------------------
+Todos os 4 arquivos têm FUNDO 100% TRANSPARENTE, menos de 65 KB cada e
+funcionam direto em Android, iOS, Flutter, React Native e Web:
+
+- kaktu_aceno.json          (Boas-vindas / Onboarding — 47,5 KB)
+- kaktu_loading.json        (Pulinho de Loading com piscada — 56,3 KB)
+- kaktu_coracao_kpop.json   (Coração coreano K-Pop / Like — 55,4 KB)
+- kaktu_sede_agua.json      (Com sede pedindo água / Regar — 60,3 KB)
+
+* Para testar online ou ver no celular via QR Code:
+  arraste qualquer .json para https://app.lottiefiles.com/preview
+
+---------------------------------------------------------------------
+3. ARQUIVOS-MÃE & CONTINUAÇÃO EM OUTRA IA (OU FIGMA / LOTTIE CREATOR)
+---------------------------------------------------------------------
+- mascote_kaktu_rig.svg
+    Boneco vetorial (19 KB) com todas as camadas separadas e nomeadas
+    (flor, cacto, espinhos, vaso, rosto, braços e pernas). Pode abrir direto
+    no Figma, Lottie Creator, Jitter ou Rive.
+
+- mascote_kaktu_model_sheet.jpg e mascote_kaktu_referencia.png
+    Imagens oficiais de referência para manter 100% de fidelidade visual.
+
+- MANUAL_PARA_OUTRA_IA.md
+    Manual técnico completo (paleta Hex, coordenadas de pivô, regras do Lottie,
+    configuração da voz e prompts prontos) para levar para ChatGPT, Claude,
+    Cursor, Gemini ou qualquer outra IA continuar com 100% de fidelidade.
+
+- guia_mascote_kaktu_lottie.md
+    Bíblia visual completa + 10 prompts prontos para as telas do app Kaktu.
+
+- codigo_gerador/
+    Scripts Python originais usados para gerar o Rig SVG, os 4 Lotties,
+    os slides HTML e o vídeo MP4 narrado.
+=====================================================================
