@@ -144,6 +144,15 @@ CATALOG = [
         "path": "lottie/interacoes/kaktu_splashscreen.json",
         "dur": "5,3s",
     },
+    {
+        "id": "abraca_plantinhas",
+        "title": "Mandú Abraça Amigos (Marketplace)",
+        "cat": "interacoes",
+        "catLabel": "💬 Interações",
+        "desc": "Mandú clica no celular, surgem uma Espada-de-São-Jorge e um Ipê Amarelo pequenos e ele os abraça por trás com um coração subindo.",
+        "path": "lottie/interacoes/kaktu_abraca_plantinhas.json",
+        "dur": "6,0s",
+    },
 ]
 
 TOTAL_COUNT = len(CATALOG)
