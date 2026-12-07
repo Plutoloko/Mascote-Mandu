@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 12 104 104" width="128" height="128">
+  <title>Mandu — Flor Mandacaru (Preto e Branco)</title>
+  <defs>
+    <mask id="recorte_flor_p">
+      <rect x="0" y="0" width="128" height="128" fill="#FFFFFF" />
+      <path d="M 52.45 39.27 C 51.40 29.27, 54.51 20.75, 59.40 20.24 C 64.29 19.73, 69.10 27.41, 70.15 37.41 C 71.20 47.41, 68.10 55.93, 63.21 56.44 C 58.32 56.95, 53.50 49.27, 52.45 39.27 Z" fill="#000000" />
+      <path d="M 69.19 37.21 C 74.22 28.51, 81.74 23.43, 86.00 25.89 C 90.26 28.35, 89.64 37.41, 84.61 46.11 C 79.58 54.81, 72.06 59.88, 67.80 57.42 C 63.54 54.96, 64.16 45.91, 69.19 37.21 Z" fill="#000000" />
+      <path d="M 83.95 45.38 C 93.13 41.29, 102.20 41.61, 104.20 46.10 C 106.20 50.59, 100.37 57.55, 91.19 61.64 C 82.01 65.73, 72.94 65.40, 70.94 60.91 C 68.94 56.42, 74.77 49.47, 83.95 45.38 Z" fill="#000000" />
+      <path d="M 91.09 60.66 C 100.92 62.75, 108.06 68.34, 107.04 73.15 C 106.02 77.96, 97.22 80.16, 87.39 78.07 C 77.56 75.98, 70.41 70.39, 71.43 65.58 C 72.45 60.77, 81.26 58.57, 91.09 60.66 Z" fill="#000000" />
+      <path d="M 87.88 77.22 C 94.61 84.69, 97.09 93.41, 93.44 96.70 C 89.79 99.99, 81.38 96.60, 74.65 89.13 C 67.92 81.66, 65.44 72.94, 69.09 69.65 C 72.74 66.36, 81.15 69.75, 87.88 77.22 Z" fill="#000000" />
+      <path d="M 75.55 88.73 C 76.60 98.73, 73.49 107.25, 68.60 107.76 C 63.71 108.27, 58.90 100.59, 57.85 90.59 C 56.80 80.59, 59.90 72.07, 64.79 71.56 C 69.68 71.05, 74.50 78.73, 75.55 88.73 Z" fill="#000000" />
+      <path d="M 58.81 90.79 C 53.78 99.49, 46.26 104.57, 42.00 102.11 C 37.74 99.65, 38.36 90.59, 43.39 81.89 C 48.42 73.19, 55.94 68.12, 60.20 70.58 C 64.46 73.04, 63.84 82.09, 58.81 90.79 Z" fill="#000000" />
+      <path d="M 44.05 82.62 C 34.87 86.71, 25.80 86.39, 23.80 81.90 C 21.80 77.41, 27.63 70.45, 36.81 66.36 C 45.99 62.27, 55.06 62.60, 57.06 67.09 C 59.06 71.58, 53.23 78.53, 44.05 82.62 Z" fill="#000000" />
+      <path d="M 36.91 67.34 C 27.08 65.25, 19.94 59.66, 20.96 54.85 C 21.98 50.04, 30.78 47.84, 40.61 49.93 C 50.44 52.02, 57.59 57.61, 56.57 62.42 C 55.55 67.23, 46.74 69.43, 36.91 67.34 Z" fill="#000000" />
+      <path d="M 40.12 50.78 C 33.39 43.31, 30.91 34.59, 34.56 31.30 C 38.21 28.01, 46.62 31.40, 53.35 38.87 C 60.08 46.34, 62.56 55.06, 58.91 58.35 C 55.26 61.64, 46.85 58.25, 40.12 50.78 Z" fill="#000000" />
+    </mask>
+  </defs>
+  <g id="icone_flor_monocromatica">
+    <g id="contorno_petalas" mask="url(#recorte_flor_p)">
+      <path d="M 52.45 39.27 C 51.40 29.27, 54.51 20.75, 59.40 20.24 C 64.29 19.73, 69.10 27.41, 70.15 37.41 C 71.20 47.41, 68.10 55.93, 63.21 56.44 C 58.32 56.95, 53.50 49.27, 52.45 39.27 Z" fill="none" stroke="#111617" stroke-width="7.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 69.19 37.21 C 74.22 28.51, 81.74 23.43, 86.00 25.89 C 90.26 28.35, 89.64 37.41, 84.61 46.11 C 79.58 54.81, 72.06 59.88, 67.80 57.42 C 63.54 54.96, 64.16 45.91, 69.19 37.21 Z" fill="none" stroke="#111617" stroke-width="7.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 83.95 45.38 C 93.13 41.29, 102.20 41.61, 104.20 46.10 C 106.20 50.59, 100.37 57.55, 91.19 61.64 C 82.01 65.73, 72.94 65.40, 70.94 60.91 C 68.94 56.42, 74.77 49.47, 83.95 45.38 Z" fill="none" stroke="#111617" stroke-width="7.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 91.09 60.66 C 100.92 62.75, 108.06 68.34, 107.04 73.15 C 106.02 77.96, 97.22 80.16, 87.39 78.07 C 77.56 75.98, 70.41 70.39, 71.43 65.58 C 72.45 60.77, 81.26 58.57, 91.09 60.66 Z" fill="none" stroke="#111617" stroke-width="7.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 87.88 77.22 C 94.61 84.69, 97.09 93.41, 93.44 96.70 C 89.79 99.99, 81.38 96.60, 74.65 89.13 C 67.92 81.66, 65.44 72.94, 69.09 69.65 C 72.74 66.36, 81.15 69.75, 87.88 77.22 Z" fill="none" stroke="#111617" stroke-width="7.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 75.55 88.73 C 76.60 98.73, 73.49 107.25, 68.60 107.76 C 63.71 108.27, 58.90 100.59, 57.85 90.59 C 56.80 80.59, 59.90 72.07, 64.79 71.56 C 69.68 71.05, 74.50 78.73, 75.55 88.73 Z" fill="none" stroke="#111617" stroke-width="7.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 58.81 90.79 C 53.78 99.49, 46.26 104.57, 42.00 102.11 C 37.74 99.65, 38.36 90.59, 43.39 81.89 C 48.42 73.19, 55.94 68.12, 60.20 70.58 C 64.46 73.04, 63.84 82.09, 58.81 90.79 Z" fill="none" stroke="#111617" stroke-width="7.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 44.05 82.62 C 34.87 86.71, 25.80 86.39, 23.80 81.90 C 21.80 77.41, 27.63 70.45, 36.81 66.36 C 45.99 62.27, 55.06 62.60, 57.06 67.09 C 59.06 71.58, 53.23 78.53, 44.05 82.62 Z" fill="none" stroke="#111617" stroke-width="7.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 36.91 67.34 C 27.08 65.25, 19.94 59.66, 20.96 54.85 C 21.98 50.04, 30.78 47.84, 40.61 49.93 C 50.44 52.02, 57.59 57.61, 56.57 62.42 C 55.55 67.23, 46.74 69.43, 36.91 67.34 Z" fill="none" stroke="#111617" stroke-width="7.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 40.12 50.78 C 33.39 43.31, 30.91 34.59, 34.56 31.30 C 38.21 28.01, 46.62 31.40, 53.35 38.87 C 60.08 46.34, 62.56 55.06, 58.91 58.35 C 55.26 61.64, 46.85 58.25, 40.12 50.78 Z" fill="none" stroke="#111617" stroke-width="7.00" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="divisorias">
+      <path d="M 70.13 35.14 L 68.80 41.40" fill="none" stroke="#111617" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 85.93 44.26 L 81.17 48.54" fill="none" stroke="#111617" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 93.34 60.92 L 86.98 61.59" fill="none" stroke="#111617" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 89.55 78.75 L 84.01 75.55" fill="none" stroke="#111617" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 76.00 90.95 L 73.40 85.11" fill="none" stroke="#111617" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 57.87 92.86 L 59.20 86.60" fill="none" stroke="#111617" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 42.07 83.74 L 46.83 79.46" fill="none" stroke="#111617" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 34.66 67.08 L 41.02 66.41" fill="none" stroke="#111617" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 38.45 49.25 L 43.99 52.45" fill="none" stroke="#111617" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 52.00 37.05 L 54.60 42.89" fill="none" stroke="#111617" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="miolo_estrela">
+      <path id="estrela" d="M 61.37 38.94 L 67.45 47.76 L 76.60 42.18 L 76.34 52.89 L 87.02 53.75 L 80.51 62.26 L 88.65 69.24 L 78.38 72.30 L 80.86 82.73 L 70.75 79.16 L 66.63 89.06 L 60.55 80.24 L 51.40 85.82 L 51.66 75.11 L 40.98 74.25 L 47.49 65.74 L 39.35 58.76 L 49.62 55.70 L 47.14 45.27 L 57.25 48.84 L 61.37 38.94 Z" fill="#111617" />
+    </g>
+  </g>
+</svg>

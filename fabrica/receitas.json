@@ -1,0 +1,56 @@
+{
+  "_guia_opcoes": {
+    "olhos": ["normal", "feliz", "piscadela", "fechado", "oculos", "coracao", "estrela", "surpreso", "triste"],
+    "boca": ["sorriso", "risada", "neutra", "surpresa", "triste", "ofegante", "serena"],
+    "bracos": ["neutro", "aceno", "cintura", "comemorando", "coracao_kpop", "meditando"],
+    "flor": ["mandacaru_original", "hibisco_rosa", "girassol", "orquidea_roxa", "flor_coral", "sem_flor"],
+    "movimento": ["respirar", "acenar", "pular", "flutuar", "comemorar", "dancar", "tremer", "dormir"],
+    "acessorio": ["nenhum", "brilhos", "coracoes", "sol", "gota_agua", "zzz", "confete"]
+  },
+  "receitas": [
+    {
+      "nome": "kaktu_aniversario",
+      "titulo": "Conquista / Festa",
+      "duracao_s": 2.0,
+      "olhos": "estrela",
+      "boca": "risada",
+      "bracos": "comemorando",
+      "flor": "mandacaru_original",
+      "movimento": "comemorar",
+      "acessorio": "confete"
+    },
+    {
+      "nome": "kaktu_apaixonado",
+      "titulo": "Favoritar / Apaixonado",
+      "duracao_s": 2.4,
+      "olhos": "coracao",
+      "boca": "sorriso",
+      "bracos": "aceno",
+      "flor": "mandacaru_original",
+      "movimento": "dancar",
+      "acessorio": "coracoes"
+    },
+    {
+      "nome": "kaktu_dormindo",
+      "titulo": "Modo Noturno / Dormência",
+      "duracao_s": 3.2,
+      "olhos": "fechado",
+      "boca": "serena",
+      "bracos": "neutro",
+      "flor": "mandacaru_original",
+      "movimento": "dormir",
+      "acessorio": "zzz"
+    },
+    {
+      "nome": "kaktu_dancando",
+      "titulo": "Meta Batida / Dançando",
+      "duracao_s": 2.0,
+      "olhos": "feliz",
+      "boca": "risada",
+      "bracos": "comemorando",
+      "flor": "mandacaru_original",
+      "movimento": "dancar",
+      "acessorio": "brilhos"
+    }
+  ]
+}
