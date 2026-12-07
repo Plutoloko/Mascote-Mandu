@@ -1,0 +1,39 @@
+=====================================================================
+  KAKTU — REPOSITÓRIO OFICIAL DO MASCOTE MANDU (LOTTIE + VÍDEO + IA)
+=====================================================================
+
+Estrutura organizada das pastas:
+
+1. lottie/  (ARQUIVOS PRONTOS PARA O APP — 100% VETORIAL & TRANSPARENTE)
+   - luminosidade/
+       kaktu_sol_pleno.json        (Sol Pleno — óculos escuros)
+       kaktu_meia_sombra.json      (Meia-Sombra — abrindo guarda-chuva)
+       kaktu_luz_indireta.json     (Luz Indireta — janela minimalista + meditando)
+       kaktu_sombra.json           (Sombra / Pouca Luz — luminária + lendo livro)
+   - cuidados/
+       kaktu_sede_agua.json        (Lembrete de Rega / Sede)
+       kaktu_troca_vaso.json       (Troca de Vaso — crescendo e vaso rachando)
+   - interacoes/
+       kaktu_aceno.json            (Boas-vindas / Onboarding)
+       kaktu_coracao_kpop.json     (Curtir / Like K-Pop)
+       kaktu_loading.json          (Loading Pulinho)
+
+2. apresentacao/  (PARA ASSISTIR E APRESENTAR — DÊ DUPLO CLIQUE!)
+   - apresentacao_mascote_kaktu.html  (10 slides com Lotties ao vivo — aperte F)
+   - apresentacao_mascote_kaktu.mp4   (Vídeo Full HD narrado com lip-sync)
+   - kaktu_preview.html               (Galeria com todas as 9 animações)
+   - mascote_com_espinhos.mp4         (Vídeo original atualizado com espinhos)
+
+3. rig/  (ARQUIVOS-MÃE DO PERSONAGEM)
+   - mascote_kaktu_rig.svg            (Vetor em camadas para Figma / Lottie Creator)
+   - mascote_kaktu_model_sheet.jpg    (Folha oficial de 8 poses)
+   - mascote_kaktu_referencia.png     (Imagem-mãe oficial)
+
+4. docs/  (GUIAS, BÍBLIA VISUAL E PROMPTS)
+   - MANUAL_PARA_OUTRA_IA.md          (Handoff técnico para continuar em qualquer IA)
+   - guia_mascote_kaktu_lottie.md     (Bíblia Visual + 10 prompts prontos)
+   - apresentacao_mascote_kaktu.md    (Roteiro de fala slide a slide)
+
+5. scripts/  (CÓDIGO-FONTE PYTHON GERADOR)
+   - Todos os scripts Python usados para gerar o Rig, os 9 Lotties, os slides e o vídeo.
+=====================================================================
