@@ -10,20 +10,15 @@ OUT_PROJECT = rig.OUT_PROJECT
 VERIFY_DIR = rig.VERIFY_DIR
 LOTTIE_INDIRECT = os.path.join(OUT_PROJECT, "kaktu_luz_indireta.json")
 
-# Cozy indoor / indirect sunlight palette matching Kaktu brand!
-C_SKY = "#D8F1FA"
-C_SKY_WARM = "#FFF6DC"
+# Minimalist cozy zen palette matching Kaktu brand!
+C_SKY = "#DDF3FB"
+C_SKY_WARM = "#FFF7DF"
 C_SUN_FILL = "#F7AC16"
 C_SUN_INNER = "#FFD460"
-C_WOOD_FRAME = "#D99B66"
-C_WOOD_SILL = "#C4814C"
-C_CURTAIN = "#FFF6E6"
+C_WOOD_FRAME = "#E4B282"
+C_WOOD_SILL = "#CE915C"
 C_LIGHT_BEAM = "#FFE89E"
 C_CHEEK = "#F2846E"
-
-MASCOT_SCALE = 82.0
-MASCOT_GROUND_X = 282.0
-MASCOT_GROUND_Y = 466.0
 
 def rounded_rect_path(x, y, w, h, r):
     k = 0.5522847498307936
@@ -39,203 +34,230 @@ def rounded_rect_path(x, y, w, h, r):
         ((x, y + r - kr), (x + r - kr, y), (x + r, y)),
     ], closed=True)
 
-WX, WY, WW, WH = 58.0, 42.0, 376.0, 276.0
-win_outer = rounded_rect_path(WX, WY, WW, WH, 22.0)
-win_glass = rounded_rect_path(WX + 16.0, WY + 16.0, WW - 32.0, WH - 32.0, 12.0)
-win_sky_warm = rig.poly_path([
-    (WX + 16.0, WY + 16.0), (WX + 250.0, WY + 16.0),
-    (WX + 16.0, WY + 218.0),
-], closed=True)
-win_sill = rounded_rect_path(WX - 16.0, WY + WH - 10.0, WW + 32.0, 22.0, 9.0)
+# ==============================================================================
+# 1. SMALL MINIMALIST WINDOW IN UPPER-LEFT (clean, compact, airy: 118x126px!)
+# ==============================================================================
+WX, WY, WW, WH = 46.0, 44.0, 118.0, 122.0
+win_outer = rounded_rect_path(WX, WY, WW, WH, 14.0)
+win_glass = rounded_rect_path(WX + 9.0, WY + 9.0, WW - 18.0, WH - 18.0, 8.0)
+win_sill = rounded_rect_path(WX - 8.0, WY + WH - 4.0, WW + 16.0, 13.0, 6.0)
 
-mullion_v = rig.poly_path([
-    (WX + WW * 0.5 - 5.5, WY + 14.0), (WX + WW * 0.5 + 5.5, WY + 14.0),
-    (WX + WW * 0.5 + 5.5, WY + WH - 14.0), (WX + WW * 0.5 - 5.5, WY + WH - 14.0),
-], closed=True)
-mullion_h = rig.poly_path([
-    (WX + 14.0, WY + WH * 0.52 - 5.5), (WX + WW - 14.0, WY + WH * 0.52 - 5.5),
-    (WX + WW - 14.0, WY + WH * 0.52 + 5.5), (WX + 14.0, WY + WH * 0.52 + 5.5),
-], closed=True)
+# Thin minimalist crossbars (mullions)
+mullion_v = rig.poly_path([(WX + WW * 0.5, WY + 8.0), (WX + WW * 0.5, WY + WH - 8.0)], closed=False)
+mullion_h = rig.poly_path([(WX + 8.0, WY + WH * 0.52), (WX + WW - 8.0, WY + WH * 0.52)], closed=False)
 
-# Sun positioned cleanly in the CENTER of the upper-left glass pane — 100% clear of the curtain AND mullion!
-SUN_CX, SUN_CY = 166.0, 114.0
-sun_glow = rig.ellipse_path(SUN_CX, SUN_CY, 37.0, 37.0)
-sun_core = rig.ellipse_path(SUN_CX, SUN_CY, 20.0, 20.0)
-sun_inner_hi = rig.ellipse_path(SUN_CX - 3.0, SUN_CY - 3.0, 13.5, 13.5)
+# Small sun peeking warmly inside the top-left pane of the minimalist window!
+SUN_CX, SUN_CY = WX + 36.0, WY + 36.0
+sun_glow = rig.ellipse_path(SUN_CX, SUN_CY, 22.0, 22.0)
+sun_core = rig.ellipse_path(SUN_CX, SUN_CY, 12.5, 12.5)
+sun_hi = rig.ellipse_path(SUN_CX - 2.0, SUN_CY - 2.0, 8.2, 8.2)
 
 sun_rays = []
 for k in range(8):
     ang = math.radians(k * 45.0)
     ca, sa = math.cos(ang), math.sin(ang)
-    r0 = 26.0
-    r1 = 35.0 if (k % 2 == 0) else 32.0
     sun_rays.append(rig.poly_path([
-        (SUN_CX + ca * r0, SUN_CY + sa * r0),
-        (SUN_CX + ca * r1, SUN_CY + sa * r1),
+        (SUN_CX + ca * 16.5, SUN_CY + sa * 16.5),
+        (SUN_CX + ca * 21.5, SUN_CY + sa * 21.5),
     ], closed=False))
 
-# Soft little cloud visible outside through the upper-right / lower-left pane
-cloud_p1 = rig.ellipse_path(344, 124, 24, 10.5)
-cloud_p2 = rig.ellipse_path(334, 117, 13, 9.5)
-cloud_p3 = rig.ellipse_path(354, 118, 11, 8.5)
-
-# Sleek breezy curtains neatly framing the outer left & right edges (clear of the sun!)
-curtain_l = rig.path_from_cubics((WX + 14.0, WY + 14.0), [
-    ((WX + 36.0, WY + 14.0), (WX + 50.0, WY + 14.0), (WX + 56.0, WY + 14.0)),
-    ((WX + 50.0, WY + 84.0), (WX + 42.0, WY + 140.0), (WX + 22.0, WY + 188.0)),
-    ((WX + 38.0, WY + 220.0), (WX + 44.0, WY + 244.0), (WX + 40.0, WY + 260.0)),
-    ((WX + 28.0, WY + 262.0), (WX + 20.0, WY + 262.0), (WX + 14.0, WY + 260.0)),
-    ((WX + 14.0, WY + 180.0), (WX + 14.0, WY + 90.0), (WX + 14.0, WY + 14.0)),
+# Soft, super delicate diagonal indirect sunbeam emanating from the minimalist window toward Mandu (behind Mandu!)
+beam_soft_1 = rig.poly_path([
+    (WX + 24.0, WY + 18.0), (WX + 106.0, WY + 18.0),
+    (258.0, 260.0), (146.0, 260.0),
+], closed=True)
+beam_soft_2 = rig.poly_path([
+    (WX + 14.0, WY + 74.0), (WX + 80.0, WY + 74.0),
+    (216.0, 310.0), (132.0, 310.0),
 ], closed=True)
 
-curtain_r = rig.path_from_cubics((WX + WW - 14.0, WY + 14.0), [
-    ((WX + WW - 36.0, WY + 14.0), (WX + WW - 50.0, WY + 14.0), (WX + WW - 56.0, WY + 14.0)),
-    ((WX + WW - 50.0, WY + 84.0), (WX + WW - 42.0, WY + 140.0), (WX + WW - 22.0, WY + 188.0)),
-    ((WX + WW - 38.0, WY + 220.0), (WX + WW - 44.0, WY + 244.0), (WX + WW - 40.0, WY + 260.0)),
-    ((WX + WW - 28.0, WY + 262.0), (WX + WW - 20.0, WY + 262.0), (WX + WW - 14.0, WY + 260.0)),
-    ((WX + WW - 14.0, WY + 180.0), (WX + WW - 14.0, WY + 90.0), (WX + WW - 14.0, WY + 14.0)),
-], closed=True)
+# Tiny peaceful floating light motes
+mote_1 = rig.ellipse_path(168, 168, 3.8, 3.8)
+mote_2 = rig.ellipse_path(132, 220, 2.8, 2.8)
+mote_3 = rig.ellipse_path(418, 210, 3.2, 3.2)
 
-# Clean diagonal indirect light shafts INSIDE the window glass + softly grazing the room BEHIND Mandu!
-# (Originates cleanly from the top glass edge y=58 down to the window sill y=302 -> zero awkward floating edges!)
-beam_glass_1 = rig.poly_path([
-    (112, 58), (196, 58), (332, 302), (242, 302)
-], closed=True)
-beam_glass_2 = rig.poly_path([
-    (226, 58), (274, 58), (402, 302), (354, 302)
-], closed=True)
+# ==============================================================================
+# 2. MEDITATING MANDU (Lotus crossed legs + Zen mudra arms + Peaceful closed eyes!)
+# ==============================================================================
+# Lotus crossed legs right beneath the pot base (y ≈ 396..430):
+# Left leg curves out-left to knee (206, 416) and tucks cleanly across to center-right (264, 424)!
+lotus_leg_l = rig.path_from_cubics((226, 396), [
+    ((202, 404), (196, 420), (218, 426)),
+    ((236, 430), (254, 426), (266, 422)),
+], closed=False)
+lotus_foot_l = rig.ellipse_path(272, 422, 13.5, 7.2, rot_deg=-8)
 
-# Floating soft golden dust motes in the warm indoor air!
-mote_1 = rig.ellipse_path(164, 224, 4.2, 4.2)
-mote_2 = rig.ellipse_path(216, 178, 3.2, 3.2)
-mote_3 = rig.ellipse_path(132, 266, 3.5, 3.5)
+# Right leg mirrors symmetrically: curves out-right to knee (302, 416) and tucks cleanly across to center-left (244, 424)!
+lotus_leg_r = rig.path_from_cubics((282, 396), [
+    ((306, 404), (312, 420), (290, 426)),
+    ((272, 430), (254, 426), (242, 422)),
+], closed=False)
+lotus_foot_r = rig.ellipse_path(236, 422, 13.5, 7.2, rot_deg=8)
 
-# Cozy relaxed arms for Mandu indoors
-arm_left_cozy = rig.path_from_cubics((178, 326), [((162, 338), (156, 358), (158, 378))], closed=False)
-hand_left_p = rig.ellipse_path(156, 387, 9.8, 13.0, rot_deg=10)
-hand_left_t = rig.ellipse_path(165, 386, 4.4, 7.6, rot_deg=-22)
+# Meditating zen arms (mudra pose: elbows out gently, palms resting upward calmly with thumb & index touching!)
+arm_left_zen = rig.path_from_cubics((178, 326), [
+    ((150, 344), (144, 372), (162, 386)),
+    ((172, 394), (186, 394), (196, 388)),
+], closed=False)
+hand_left_zen_palm = rig.ellipse_path(198, 386, 9.5, 7.2, rot_deg=-15)
+hand_left_zen_ring = rig.ellipse_path(203, 380, 4.5, 4.5)  # cute little zen mudra circle!
 
-arm_right_cozy = rig.path_from_cubics((328, 326), [((344, 338), (350, 358), (348, 378))], closed=False)
-hand_right_p = rig.ellipse_path(350, 387, 9.8, 13.0, rot_deg=-10)
-hand_right_t = rig.ellipse_path(341, 386, 4.4, 7.6, rot_deg=22)
+arm_right_zen = rig.path_from_cubics((328, 326), [
+    ((356, 344), (362, 372), (344, 386)),
+    ((334, 394), (320, 394), (310, 388)),
+], closed=False)
+hand_right_zen_palm = rig.ellipse_path(308, 386, 9.5, 7.2, rot_deg=15)
+hand_right_zen_ring = rig.ellipse_path(303, 380, 4.5, 4.5)
 
-cheek_l = rig.ellipse_path(209, 341, 8.2, 4.6)
-cheek_r = rig.ellipse_path(299, 341, 8.2, 4.6)
+# Serene meditating face: peaceful downward-curved closed eyes (◡ ◡) + soft gentle smile + warm rosy cheeks!
+eye_l_zen = rig.path_from_cubics((213, 325), [((218, 336), (234, 336), (239, 325))], closed=False)
+eye_r_zen = rig.path_from_cubics((269, 325), [((274, 336), (290, 336), (295, 325))], closed=False)
+mouth_zen = rig.path_from_cubics((245, 346), [((249, 353), (259, 353), (263, 346))], closed=False)
+cheek_l = rig.ellipse_path(209, 341, 8.4, 4.6)
+cheek_r = rig.ellipse_path(299, 341, 8.4, 4.6)
 
+# ==============================================================================
+# BUILD LOTTIE ANIMATION: kaktu_luz_indireta.json (3.6s @ 30fps, 108 frames!)
+# ==============================================================================
 def build_lottie_luz_indireta():
-    op = 96  # 3.2s peaceful seamless loop
+    op = 108  # 3.6s slow, calming zen seamless loop
 
-    sun_rays_rot = rig.kf_1d([(0, 0.0, 0.0, 0.0, 1.0, 1.0), (96, 90.0)])
-    sun_pulse = rig.kf_vec([(0,[98,98]),(24,[105,105]),(48,[98,98]),(72,[105,105]),(96,[98,98])])
-    sun_glow_op = rig.kf_1d([(0,26),(24,42),(48,26),(72,42),(96,26)])
+    # Gentle meditating levitation / breathing float!
+    # Anchored at center-bottom of lotus pose (254, 424), placed cleanly at (270, 444) at 90% scale!
+    float_pos = rig.kf_vec([
+        (0,   [270, 446]),
+        (54,  [270, 426]),   # floats serenely 20px upward while inhaling deeply!
+        (108, [270, 446]),   # settles gently downward while exhaling!
+    ], is_pos=True)
 
-    cloud_pos = rig.kf_vec([(0,[344,124]),(48,[362,122]),(96,[344,124])], is_pos=True)
-    curt_l_rot = rig.kf_1d([(0,-0.8),(24,3.0),(48,-0.5),(72,2.6),(96,-0.8)])
-    curt_r_rot = rig.kf_1d([(0, 0.8),(28,-2.6),(52, 0.6),(76,-2.4),(96, 0.8)])
-
-    beam_op = rig.kf_1d([(0,26),(24,44),(48,26),(72,44),(96,26)])
-
-    m1_pos = rig.kf_vec([(0,[164,228]),(48,[174,210]),(96,[164,228])], is_pos=True)
-    m1_op  = rig.kf_1d([(0,25),(28,88),(64,40),(96,25)])
-    m2_pos = rig.kf_vec([(0,[216,182]),(48,[206,166]),(96,[216,182])], is_pos=True)
-    m2_op  = rig.kf_1d([(0,75),(40,25),(76,88),(96,75)])
-    m3_pos = rig.kf_vec([(0,[132,270]),(48,[144,252]),(96,[132,270])], is_pos=True)
-    m3_op  = rig.kf_1d([(0,35),(48,85),(96,35)])
-
-    body_rot = rig.kf_1d([(0,-1.2),(24,1.8),(48,-1.2),(72,1.8),(96,-1.2)])
-    body_scale = rig.kf_vec([(0,[100,100]),(24,[99,101.8]),(48,[100.5,99.6]),(72,[99,101.8]),(96,[100,100])])
-
-    arm_l_rot = rig.kf_1d([(0,0),(24,5),(48,-2),(72,4.5),(96,0)])
-    arm_r_rot = rig.kf_1d([(0,0),(24,-5),(48,2),(72,-4.5),(96,0)])
-
-    eyes_scale = rig.kf_vec([
-        (0,[100,100]),(30,[100,100]),(33,[104,12]),(36,[100,100]),
-        (76,[100,100]),(79,[104,12]),(82,[100,100]),(96,[100,100]),
+    # Slow zen breathing (chest expands gently at peak of inhale!)
+    zen_scale = rig.kf_vec([
+        (0,   [90.0, 90.0]),
+        (54,  [89.0, 92.2]),
+        (108, [90.0, 90.0]),
     ])
-    daisy_rot = rig.kf_1d([(0,-2.5),(26,4.5),(52,-2.5),(76,4.0),(96,-2.5)])
+
+    zen_rot = rig.kf_1d([
+        (0,   -0.8),
+        (27,   1.0),
+        (54,   0.8),
+        (81,  -1.0),
+        (108, -0.8),
+    ])
+
+    # Arms breathe outward super gently in meditation rhythm
+    arm_l_rot = rig.kf_1d([(0, 0.0), (54, 4.5), (108, 0.0)])
+    arm_r_rot = rig.kf_1d([(0, 0.0), (54, -4.5), (108, 0.0)])
+
+    # Daisy flower gently sways in total peace
+    daisy_rot = rig.kf_1d([(0, -2.0), (54, 4.5), (108, -2.0)])
+
+    # Ground shadow softens & shrinks as Mandu floats peacefully upward!
+    shadow_scale = rig.kf_vec([
+        (0,   [94, 94]),
+        (54,  [72, 74]),
+        (108, [94, 94]),
+    ])
+    shadow_op = rig.kf_1d([
+        (0,   100),
+        (54,   55),
+        (108, 100),
+    ])
+
+    # Minimalist window sun: calm slow rotation & soft warm glow
+    sun_rays_rot = rig.kf_1d([(0, 0.0, 0.0, 0.0, 1.0, 1.0), (108, 90.0)])
+    sun_pulse = rig.kf_vec([(0,[98,98]),(54,[106,106]),(108,[98,98])])
+    sun_glow_op = rig.kf_1d([(0,24),(54,42),(108,24)])
+
+    # Soft indirect light beam breathing gently from the window
+    beam_op = rig.kf_1d([(0, 16), (54, 30), (108, 16)])
+
+    # Peaceful floating golden motes
+    m1_pos = rig.kf_vec([(0,[168,176]),(54,[178,156]),(108,[168,176])], is_pos=True)
+    m1_op  = rig.kf_1d([(0,20),(40,85),(80,35),(108,20)])
+    m2_pos = rig.kf_vec([(0,[132,226]),(54,[144,206]),(108,[132,226])], is_pos=True)
+    m2_op  = rig.kf_1d([(0,70),(54,25),(108,70)])
+    m3_pos = rig.kf_vec([(0,[418,218]),(54,[410,198]),(108,[418,218])], is_pos=True)
+    m3_op  = rig.kf_1d([(0,30),(54,82),(108,30)])
 
     layers = [
-        # 1. Floating golden light motes in foreground air
-        rig.make_layer(1, "particula_luz_1", op, [rig.shape_fill(mote_1, C_SUN_INNER, 100)], anchor=(164, 224), pos=m1_pos, opacity=m1_op),
-        rig.make_layer(2, "particula_luz_2", op, [rig.shape_fill(mote_2, rig.C_WHITE, 100)], anchor=(216, 178), pos=m2_pos, opacity=m2_op),
-        rig.make_layer(3, "particula_luz_3", op, [rig.shape_fill(mote_3, C_SUN_INNER, 100)], anchor=(132, 266), pos=m3_pos, opacity=m3_op),
+        # 1. Floating peaceful golden motes
+        rig.make_layer(1, "particula_1", op, [rig.shape_fill(mote_1, C_SUN_INNER, 100)], anchor=(168, 168), pos=m1_pos, opacity=m1_op),
+        rig.make_layer(2, "particula_2", op, [rig.shape_fill(mote_2, C_SUN_INNER, 100)], anchor=(132, 220), pos=m2_pos, opacity=m2_op),
+        rig.make_layer(3, "particula_3", op, [rig.shape_fill(mote_3, C_SUN_INNER, 100)], anchor=(418, 210), pos=m3_pos, opacity=m3_op),
 
-        # 2. MANDU IN FOREGROUND (100% crisp colors, unclouded!)
-        rig.make_layer(4, "flor", op, rig.SHAPES_DAISY, anchor=(rig.DAISY_CX, rig.DAISY_CY), rot=daisy_rot, parent=19),
-        rig.make_layer(5, "olhos_tranquilos", op, rig.SHAPES_FACE_NEUTRAL_EYES, anchor=(254, 328), scale=eyes_scale, parent=19),
-        rig.make_layer(6, "sorriso_e_bochechas", op, [
-            rig.shape_fill(cheek_l, C_CHEEK, 50, nm="ch_l"),
-            rig.shape_fill(cheek_r, C_CHEEK, 50, nm="ch_r"),
-        ] + rig.SHAPES_FACE_NEUTRAL_MOUTH, anchor=(254, 346), parent=19),
-        rig.make_layer(7, "vaso_borda", op, rig.SHAPES_POT_RIM, anchor=(254, 270), parent=19),
-        rig.make_layer(8, "cacto", op, rig.SHAPES_CACTUS, anchor=(254, 240), parent=19),
-        rig.make_layer(9, "vaso", op, rig.SHAPES_POT_BACK, anchor=(254, 340), parent=19),
-        rig.make_layer(10, "braco_dir", op, [
-            rig.shape_stroke(arm_right_cozy, rig.C_INK, 6.0, nm="ar"),
-            rig.shape_fill(hand_right_p, rig.C_INK, nm="hrp"),
-            rig.shape_fill(hand_right_t, rig.C_INK, nm="hrt"),
-        ], anchor=(328, 326), rot=arm_r_rot, parent=19),
-        rig.make_layer(11, "braco_esq", op, [
-            rig.shape_stroke(arm_left_cozy, rig.C_INK, 6.0, nm="al"),
-            rig.shape_fill(hand_left_p, rig.C_INK, nm="hlp"),
-            rig.shape_fill(hand_left_t, rig.C_INK, nm="hlt"),
-        ], anchor=(178, 326), rot=arm_l_rot, parent=19),
-        rig.make_layer(12, "pernas", op, rig.SHAPES_LEGS_STAND, anchor=(256, 446), parent=20),
-        rig.make_layer(13, "sombra_chao", op, rig.SHAPES_GROUND_SHADOW, anchor=(256, 456), pos=(MASCOT_GROUND_X, 474), scale=(82, 82)),
+        # 2. MEDITATING MANDU (Foreground Protagonist, parented to zen_ctrl ind=20!)
+        rig.make_layer(4, "flor", op, rig.SHAPES_DAISY, anchor=(rig.DAISY_CX, rig.DAISY_CY), rot=daisy_rot, parent=20),
+        rig.make_layer(5, "rosto_meditando", op, [
+            rig.shape_fill(cheek_l, C_CHEEK, 52, nm="ch_l"),
+            rig.shape_fill(cheek_r, C_CHEEK, 52, nm="ch_r"),
+            rig.shape_stroke(eye_l_zen, rig.C_INK, 4.4, nm="ez_l"),
+            rig.shape_stroke(eye_r_zen, rig.C_INK, 4.4, nm="ez_r"),
+            rig.shape_stroke(mouth_zen, rig.C_INK, 4.2, nm="mz"),
+        ], anchor=(254, 338), parent=20),
+        rig.make_layer(6, "vaso_borda", op, rig.SHAPES_POT_RIM, anchor=(254, 270), parent=20),
+        rig.make_layer(7, "cacto", op, rig.SHAPES_CACTUS, anchor=(254, 240), parent=20),
 
-        # 3. COZY WINDOW BEHIND MANDU (with soft indirect light shafts cleanly inside the window!)
+        # Zen hands & arms resting gently in front/beside the lower pot edge!
+        rig.make_layer(8, "braco_esq_zen", op, [
+            rig.shape_stroke(arm_left_zen, rig.C_INK, 6.0, nm="al"),
+            rig.shape_fill(hand_left_zen_palm, rig.C_INK, nm="hlp"),
+            rig.shape_fill(hand_left_zen_ring, rig.C_INK, nm="hlr"),
+        ], anchor=(178, 326), rot=arm_l_rot, parent=20),
+        rig.make_layer(9, "braco_dir_zen", op, [
+            rig.shape_stroke(arm_right_zen, rig.C_INK, 6.0, nm="ar"),
+            rig.shape_fill(hand_right_zen_palm, rig.C_INK, nm="hrp"),
+            rig.shape_fill(hand_right_zen_ring, rig.C_INK, nm="hrr"),
+        ], anchor=(328, 326), rot=arm_r_rot, parent=20),
+
+        rig.make_layer(10, "vaso", op, rig.SHAPES_POT_BACK, anchor=(254, 340), parent=20),
+
+        # Crossed Lotus Legs (meditation pose right beneath pot!)
+        rig.make_layer(11, "pernas_lotus", op, [
+            rig.shape_stroke(lotus_leg_l, rig.C_INK, 6.4, nm="ll"),
+            rig.shape_fill(lotus_foot_l, rig.C_INK, nm="fl"),
+            rig.shape_stroke(lotus_leg_r, rig.C_INK, 6.4, nm="lr"),
+            rig.shape_fill(lotus_foot_r, rig.C_INK, nm="fr"),
+        ], anchor=(254, 412), parent=20),
+
+        # Dynamic floating ground shadow (transparent dark alpha 12%!)
+        rig.make_layer(12, "sombra_chao", op, rig.SHAPES_GROUND_SHADOW, anchor=(256, 456), pos=(270, 476), scale=shadow_scale, opacity=shadow_op),
+
+        # 3. SOFT INDIRECT LIGHT BEAM (cleanly behind Mandu, streaming from the minimalist window!)
+        rig.make_layer(13, "feixe_luz_suave", op, [
+            rig.shape_fill(beam_soft_1, C_LIGHT_BEAM, 100, nm="b1"),
+            rig.shape_fill(beam_soft_2, C_LIGHT_BEAM, 75, nm="b2"),
+        ], anchor=(150, 180), opacity=beam_op),
+
+        # 4. SMALL MINIMALIST WINDOW IN UPPER-LEFT (crisp frame + crossbars + peeking sun!)
         rig.make_layer(14, "janela_moldura", op, [
-            rig.shape_fill(mullion_v, C_WOOD_FRAME, nm="mv_fl"),
-            rig.shape_stroke(mullion_v, rig.C_INK, 3.6, nm="mv_st"),
-            rig.shape_fill(mullion_h, C_WOOD_FRAME, nm="mh_fl"),
-            rig.shape_stroke(mullion_h, rig.C_INK, 3.6, nm="mh_st"),
-            rig.shape_stroke(win_glass, rig.C_INK, 4.0, nm="gl_st"),
-            rig.shape_stroke(win_outer, rig.C_INK, 5.0, nm="out_st"),
+            rig.shape_stroke(mullion_v, rig.C_INK, 3.6, nm="mv"),
+            rig.shape_stroke(mullion_h, rig.C_INK, 3.6, nm="mh"),
+            rig.shape_stroke(win_glass, rig.C_INK, 3.2, nm="gl_st"),
+            rig.shape_stroke(win_outer, rig.C_INK, 4.4, nm="out_st"),
             rig.shape_fill(win_sill, C_WOOD_SILL, nm="sill_fl"),
-            rig.shape_stroke(win_sill, rig.C_INK, 4.6, nm="sill_st"),
-        ], anchor=(246, 180)),
-        rig.make_layer(15, "cortina_esq", op, [
-            rig.shape_fill(curtain_l, C_CURTAIN, nm="cl_fl"),
-            rig.shape_stroke(curtain_l, rig.C_INK, 3.6, nm="cl_st"),
-        ], anchor=(WX + 14.0, WY + 14.0), rot=curt_l_rot),
-        rig.make_layer(16, "cortina_dir", op, [
-            rig.shape_fill(curtain_r, C_CURTAIN, nm="cr_fl"),
-            rig.shape_stroke(curtain_r, rig.C_INK, 3.6, nm="cr_st"),
-        ], anchor=(WX + WW - 14.0, WY + 14.0), rot=curt_r_rot),
-        # Soft diagonal indirect light beams framed cleanly inside the window glass!
-        rig.make_layer(17, "feixes_luz_janela", op, [
-            rig.shape_fill(beam_glass_1, C_LIGHT_BEAM, 100, nm="b1"),
-            rig.shape_fill(beam_glass_2, rig.C_WHITE, 75, nm="b2"),
-        ], anchor=(246, 180), opacity=beam_op),
-
-        # Outside sky + sun + drifting cloud seen cleanly through the glass!
-        rig.make_layer(18, "nuvem_fora", op, [
-            rig.shape_fill(cloud_p1, rig.C_WHITE, 92, nm="c1"),
-            rig.shape_fill(cloud_p2, rig.C_WHITE, 92, nm="c2"),
-            rig.shape_fill(cloud_p3, rig.C_WHITE, 92, nm="c3"),
-        ], anchor=(344, 124), pos=cloud_pos),
-        rig.make_layer(21, "sol_janela_raios", op, [
-            rig.shape_stroke(r, rig.C_INK, 6.2, nm=f"rs_{i}") for i, r in enumerate(sun_rays)
+            rig.shape_stroke(win_sill, rig.C_INK, 4.0, nm="sill_st"),
+        ], anchor=(WX + WW/2, WY + WH/2)),
+        rig.make_layer(15, "sol_janela_raios", op, [
+            rig.shape_stroke(r, rig.C_INK, 4.8, nm=f"rs_{i}") for i, r in enumerate(sun_rays)
         ] + [
-            rig.shape_stroke(r, C_SUN_FILL, 3.4, nm=f"rf_{i}") for i, r in enumerate(sun_rays)
+            rig.shape_stroke(r, C_SUN_FILL, 2.4, nm=f"rf_{i}") for i, r in enumerate(sun_rays)
         ], anchor=(SUN_CX, SUN_CY), rot=sun_rays_rot, scale=sun_pulse),
-        rig.make_layer(22, "sol_janela_disco", op, [
+        rig.make_layer(16, "sol_janela_disco", op, [
             rig.shape_fill(sun_core, C_SUN_FILL, nm="sd_fl"),
-            rig.shape_fill(sun_inner_hi, C_SUN_INNER, 85, nm="sd_hi"),
-            rig.shape_stroke(sun_core, rig.C_INK, 3.8, nm="sd_st"),
+            rig.shape_fill(sun_hi, C_SUN_INNER, 85, nm="sd_hi"),
+            rig.shape_stroke(sun_core, rig.C_INK, 3.2, nm="sd_st"),
         ], anchor=(SUN_CX, SUN_CY), scale=sun_pulse),
-        rig.make_layer(23, "sol_janela_halo", op, [
+        rig.make_layer(17, "sol_janela_halo", op, [
             rig.shape_fill(sun_glow, C_SUN_FILL, 100, nm="sg"),
         ], anchor=(SUN_CX, SUN_CY), scale=sun_pulse, opacity=sun_glow_op),
-        rig.make_layer(24, "janela_fundo_ceu", op, [
+        rig.make_layer(18, "janela_fundo_ceu", op, [
             rig.shape_fill(win_outer, C_WOOD_FRAME, nm="wf_bg"),
             rig.shape_fill(win_glass, C_SKY, nm="sky"),
-            rig.shape_fill(win_sky_warm, C_SKY_WARM, 65, nm="sky_w"),
-        ], anchor=(246, 180)),
+        ], anchor=(WX + WW/2, WY + WH/2)),
 
-        # Null hierarchy for Mandu
-        rig.make_null(19, "corpo_ctrl", op, anchor=(254, 396), rot=body_rot, scale=body_scale, parent=20),
-        rig.make_null(20, "mascote_root", op, anchor=(254, 446), pos=(MASCOT_GROUND_X, MASCOT_GROUND_Y), scale=(MASCOT_SCALE, MASCOT_SCALE)),
+        # Zen floating controller Null
+        rig.make_null(20, "zen_ctrl", op, anchor=(254, 424), pos=float_pos, rot=zen_rot, scale=zen_scale),
     ]
 
     return {
@@ -256,10 +278,10 @@ for l in ind_data["layers"]:
     for k in ["o", "r", "p", "a", "s"]:
         assert k in l["ks"]
 
-print(f"Wrote polished {LOTTIE_INDIRECT} ({os.path.getsize(LOTTIE_INDIRECT):,} bytes) - VALID! layers={len(ind_data['layers'])}, assets=0")
-rig.render_lottie_strip(ind_data, [0, 24, 33, 48, 72], os.path.join(VERIFY_DIR, "lottie_luz_indireta_strip.png"))
+print(f"Wrote zen {LOTTIE_INDIRECT} ({os.path.getsize(LOTTIE_INDIRECT):,} bytes) - VALID! layers={len(ind_data['layers'])}, assets=0")
+rig.render_lottie_strip(ind_data, [0, 27, 54, 81, 100], os.path.join(VERIFY_DIR, "lottie_luz_indireta_zen_strip.png"))
 
-# Update kaktu_preview.html to include ALL 7 animations!
+# Update kaktu_preview.html with the redesigned Luz Indireta!
 def load_j(fn):
     with open(os.path.join(OUT_PROJECT, fn), "r", encoding="utf-8") as f:
         return json.load(f)
@@ -268,7 +290,7 @@ with open(rig.LOTTIE_JS, "r", encoding="utf-8") as f:
     lottie_js_code = f.read()
 
 all_anims = [
-    ("anim-ind", "1. Luz Indireta (Janela + Sol)", "kaktu_luz_indireta.json · Loop 3,2s", "kaktu_luz_indireta.json"),
+    ("anim-ind", "1. Luz Indireta (Meditando + Janela)", "kaktu_luz_indireta.json · Loop 3,6s", "kaktu_luz_indireta.json"),
     ("anim-half", "2. Meia-Sombra (Guarda-Chuva)", "kaktu_meia_sombra.json · Loop 4,0s", "kaktu_meia_sombra.json"),
     ("anim-sun", "3. Sol Pleno (Óculos Escuros)", "kaktu_sol_pleno.json · Loop 2,4s", "kaktu_sol_pleno.json"),
     ("anim-kpop", "4. Coração Coreano (K-Pop / Like)", "kaktu_coracao_kpop.json · Loop 2,4s", "kaktu_coracao_kpop.json"),
@@ -347,4 +369,4 @@ function togglePlay() {{
 </html>"""
 with open(rig.PREVIEW_HTML, "w", encoding="utf-8") as f:
     f.write(preview_html)
-print("Updated kaktu_preview.html with all 7 animations!")
+print("Updated kaktu_preview.html!")
