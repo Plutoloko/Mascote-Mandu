@@ -40,10 +40,28 @@ CATALOG = [
         "id": "sombra",
         "title": "Sombra / Pouca Luz",
         "cat": "luminosidade",
-        "catLabel": "☀️ Luminosidade",
+        "catLabel": "☀️ Luminosidade & Clima",
         "desc": "Luminária minimalista de leitura com luz fraca e o Mandu lendo seu livrinho com páginas virando.",
         "path": "lottie/luminosidade/kaktu_sombra.json",
         "dur": "3,6s",
+    },
+    {
+        "id": "vento_forte",
+        "title": "Vento Forte (Redemoinho)",
+        "cat": "luminosidade",
+        "catLabel": "☀️ Luminosidade & Clima",
+        "desc": "Zero linhas de vento: Mandu inclina contra a rajada, gira 2 voltas no ar e aterrissa com a flor balançando feito palmeira.",
+        "path": "lottie/luminosidade/kaktu_vento_forte.json",
+        "dur": "4,0s",
+    },
+    {
+        "id": "chuva_poca",
+        "title": "Chuva (Pulando na Poça)",
+        "cat": "luminosidade",
+        "catLabel": "☀️ Luminosidade & Clima",
+        "desc": "1 único elemento externo (poça azulzinha): bracinhos pro alto pulando em círculo com ondinha e mini splash.",
+        "path": "lottie/luminosidade/kaktu_chuva_poca.json",
+        "dur": "4,0s",
     },
     {
         "id": "sede_agua",
@@ -90,7 +108,21 @@ CATALOG = [
         "path": "lottie/interacoes/kaktu_loading.json",
         "dur": "1,4s",
     },
+    {
+        "id": "splashscreen",
+        "title": "Splashscreen Kaktu",
+        "cat": "interacoes",
+        "catLabel": "💬 Interações",
+        "desc": "Tela de abertura oficial sem rosto: vaso, cacto Mandacaru, flor e aura pêssego orgânica (#FDCB8C) em loop infinito.",
+        "path": "lottie/interacoes/kaktu_splashscreen.json",
+        "dur": "5,3s",
+    },
 ]
+
+TOTAL_COUNT = len(CATALOG)
+CNT_LUM = sum(1 for c in CATALOG if c["cat"] == "luminosidade")
+CNT_CUI = sum(1 for c in CATALOG if c["cat"] == "cuidados")
+CNT_INT = sum(1 for c in CATALOG if c["cat"] == "interacoes")
 
 # Load all 9 real JSON payloads + modular flower skins catalog so index.html works BOTH online AND offline!
 items_js = []
@@ -301,7 +333,7 @@ html = f"""<!DOCTYPE html>
       <div class="brand-badge">🌵</div>
       <div>
         <h1>Mandu — Leitor de Animações Lottie</h1>
-        <p class="sub">Biblioteca oficial do mascote da Kaktu · 9 animações 100% vetoriais com flor modular</p>
+        <p class="sub">Biblioteca oficial do mascote da Kaktu · {TOTAL_COUNT} animações 100% vetoriais com flor modular</p>
       </div>
     </div>
     <div class="top-actions">
@@ -317,7 +349,7 @@ html = f"""<!DOCTYPE html>
       <span style="font-size:22px;">🌼</span>
       <div>
         <strong>Flor Modular do Rig (Troca ao Vivo)</strong>
-        <span>Clique para trocar a camada <code>flor</code> em todas as 9 animações sem refazer nenhum movimento</span>
+        <span>Clique para trocar a camada <code>flor</code> em todas as {TOTAL_COUNT} animações sem refazer nenhum movimento</span>
       </div>
     </div>
     <div class="flower-pills" id="flowerPills"></div>
@@ -345,15 +377,15 @@ html = f"""<!DOCTYPE html>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
   </section>
 
-  <!-- Filter Bar + All 9 Live Cards -->
+  <!-- Filter Bar + All Live Cards -->
   <div class="section-bar">
     <div class="filters">
-      <button class="active-pill" data-cat="all" onclick="setFilter('all', this)">Todas (9)</button>
-      <button data-cat="luminosidade" onclick="setFilter('luminosidade', this)">☀️ Luminosidade (4)</button>
-      <button data-cat="cuidados" onclick="setFilter('cuidados', this)">🌱 Cuidados (2)</button>
-      <button data-cat="interacoes" onclick="setFilter('interacoes', this)">💬 Interações (3)</button>
+      <button class="active-pill" data-cat="all" onclick="setFilter('all', this)">Todas ({TOTAL_COUNT})</button>
+      <button data-cat="luminosidade" onclick="setFilter('luminosidade', this)">☀️ Clima &amp; Luz ({CNT_LUM})</button>
+      <button data-cat="cuidados" onclick="setFilter('cuidados', this)">🌱 Cuidados ({CNT_CUI})</button>
+      <button data-cat="interacoes" onclick="setFilter('interacoes', this)">💬 Interações ({CNT_INT})</button>
     </div>
-    <span class="sub" id="counterLabel">1 de 9 · Use ← → no teclado</span>
+    <span class="sub" id="counterLabel">1 de {TOTAL_COUNT} · Use ← → no teclado</span>
   </div>
 
   <div class="grid" id="grid"></div>
@@ -581,16 +613,4 @@ with open(INDEX_OUT, "w", encoding="utf-8") as f:
 with open(os.path.join(PROJ, "apresentacao", "kaktu_preview.html"), "w", encoding="utf-8") as f:
     f.write(html)
 
-print(f"Wrote interactive player with modular flower switcher: {INDEX_OUT} ({os.path.getsize(INDEX_OUT)/1024:.1f} KB)")
-
-edge = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-qa_png = os.path.join(VERIFY_DIR, "index_player_qa.png")
-subprocess.run([
-    edge, "--headless=new", "--disable-gpu",
-    f"--screenshot={qa_png}",
-    "--window-size=1280,1040",
-    "--hide-scrollbars",
-    "--virtual-time-budget=2000",
-    f"file:///{INDEX_OUT.replace(os.sep, '/')}"
-], check=True, capture_output=True)
-print("Rendered index.html QA screenshot!")
+print(f"Wrote interactive player with {TOTAL_COUNT} approved animations: {INDEX_OUT} ({os.path.getsize(INDEX_OUT)/1024:.1f} KB)")
