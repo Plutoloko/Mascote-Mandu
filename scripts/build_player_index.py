@@ -82,6 +82,15 @@ CATALOG = [
         "dur": "4,0s",
     },
     {
+        "id": "se_rega",
+        "title": "Mandú se Rega",
+        "cat": "cuidados",
+        "catLabel": "🌱 Cuidados",
+        "desc": "Começa sem flor, usa um regadorzinho vermelho fazendo carinha de banho feliz e a flor Mandacaru nasce pétala por pétala.",
+        "path": "lottie/cuidados/kaktu_se_rega.json",
+        "dur": "6,0s",
+    },
+    {
         "id": "aceno",
         "title": "Boas-Vindas (Aceno)",
         "cat": "interacoes",
