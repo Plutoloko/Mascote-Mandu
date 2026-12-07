@@ -5,6 +5,7 @@ import subprocess
 PROJ = r"C:\Users\Plutox\.gemini\antigravity\scratch\mascote_espinhos"
 VERIFY_DIR = r"C:\Users\Plutox\.gemini\antigravity\brain\cf384558-e91e-4d1a-939d-aabb695643a2\scratch\rig_verify"
 LOTTIE_JS = os.path.join(VERIFY_DIR, "lottie.min.js")
+CATALOG_SKINS_JSON = os.path.join(PROJ, "rig", "skins", "flores_catalogo.json")
 INDEX_OUT = os.path.join(PROJ, "index.html")
 
 CATALOG = [
@@ -91,7 +92,7 @@ CATALOG = [
     },
 ]
 
-# Load all 9 real JSON payloads + exact KB size so index.html works BOTH online (GitHub Pages) AND offline (double-click)!
+# Load all 9 real JSON payloads + modular flower skins catalog so index.html works BOTH online AND offline!
 items_js = []
 for item in CATALOG:
     full = os.path.join(PROJ, item["path"].replace("/", os.sep))
@@ -105,6 +106,9 @@ for item in CATALOG:
         "data": data,
     })
 
+with open(CATALOG_SKINS_JSON, "r", encoding="utf-8") as f:
+    skins_catalog = json.load(f)
+
 with open(LOTTIE_JS, "r", encoding="utf-8") as f:
     lottie_js = f.read()
 
@@ -113,11 +117,11 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mandu (Kaktu) — Leitor Interativo de Animações Lottie</title>
+<title>Mandu (Kaktu) — Leitor Interativo de Animações Lottie + Flores Modulares</title>
 <style>
   :root {{
     --teal: #529E96; --teal-dark: #0E5C53; --teal-soft: #E6F4F2;
-    --terra: #ED965D; --terra-soft: #FDF0E6; --gold: #F7AC16;
+    --terra: #ED965D; --terra-soft: #FDF0E6; --gold: #FDAD0C;
     --bg: #F7FAF9; --card: #FFFFFF; --text: #142220; --sub: #546966; --border: #DCE5E3;
   }}
   body.dark {{
@@ -135,7 +139,7 @@ html = f"""<!DOCTYPE html>
   /* Header */
   header {{
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 16px; margin-bottom: 22px;
+    gap: 16px; margin-bottom: 20px;
   }}
   .brand {{ display: flex; align-items: center; gap: 12px; }}
   .brand-badge {{
@@ -161,12 +165,42 @@ html = f"""<!DOCTYPE html>
   }}
   body.dark button.active-pill {{ color: #8AE0D6; }}
 
+  /* Modular Flower Switcher Bar */
+  .flower-bar {{
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 14px 18px; margin-bottom: 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: 0 6px 18px rgba(14,92,83,0.04);
+  }}
+  .flower-bar-title {{
+    display: flex; align-items: center; gap: 10px;
+  }}
+  .flower-bar-title strong {{ font-size: 14px; font-weight: 800; }}
+  .flower-bar-title span {{ font-size: 12.5px; color: var(--sub); display: block; }}
+  .flower-pills {{ display: flex; flex-wrap: wrap; gap: 8px; }}
+  .skin-btn {{
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
+    border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+    cursor: pointer; transition: all .15s;
+  }}
+  .skin-btn:hover {{ border-color: var(--teal); transform: translateY(-1px); }}
+  .skin-btn.active {{
+    background: var(--teal-dark); color: #FFFFFF; border-color: var(--teal-dark);
+    box-shadow: 0 4px 12px rgba(14,92,83,0.22);
+  }}
+  .swatch {{
+    width: 14px; height: 14px; border-radius: 50%; border: 2px solid #111617;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }}
+  .swatch-dot {{ width: 6px; height: 6px; border-radius: 50%; }}
+
   /* Hero Carousel Player */
   .hero {{
     background: var(--card); border: 1.5px solid var(--border); border-radius: 24px;
     padding: 24px; display: grid; grid-template-columns: 360px 1fr; gap: 28px;
     align-items: center; box-shadow: 0 12px 32px rgba(14,92,83,0.06);
-    margin-bottom: 26px; position: relative; overflow: hidden;
+    margin-bottom: 24px; position: relative; overflow: hidden;
   }}
   @media (max-width: 820px) {{
     .hero {{ grid-template-columns: 1fr; text-align: center; }}
@@ -204,6 +238,9 @@ html = f"""<!DOCTYPE html>
   .chip {{
     font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px;
     background: var(--bg); border: 1px solid var(--border); color: var(--sub);
+  }}
+  .chip.skin-chip {{
+    background: var(--terra-soft); border-color: var(--terra); color: var(--text);
   }}
   .hero-controls {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; align-items: center; }}
 
@@ -264,7 +301,7 @@ html = f"""<!DOCTYPE html>
       <div class="brand-badge">🌵</div>
       <div>
         <h1>Mandu — Leitor de Animações Lottie</h1>
-        <p class="sub">Biblioteca oficial do mascote da Kaktu · 9 animações 100% vetoriais e transparentes</p>
+        <p class="sub">Biblioteca oficial do mascote da Kaktu · 9 animações 100% vetoriais com flor modular</p>
       </div>
     </div>
     <div class="top-actions">
@@ -273,6 +310,18 @@ html = f"""<!DOCTYPE html>
       <a class="btn" href="https://github.com/Plutoloko/Mascote-Mandu" target="_blank">GitHub ↗</a>
     </div>
   </header>
+
+  <!-- Live Modular Flower Switcher Bar -->
+  <section class="flower-bar">
+    <div class="flower-bar-title">
+      <span style="font-size:22px;">🌼</span>
+      <div>
+        <strong>Flor Modular do Rig (Troca ao Vivo)</strong>
+        <span>Clique para trocar a camada <code>flor</code> em todas as 9 animações sem refazer nenhum movimento</span>
+      </div>
+    </div>
+    <div class="flower-pills" id="flowerPills"></div>
+  </section>
 
   <!-- Main Showcase Carousel Player -->
   <section class="hero">
@@ -290,7 +339,7 @@ html = f"""<!DOCTYPE html>
         <button onclick="nextItem()">Próxima →</button>
         <button id="autoBtn" class="active-pill" onclick="toggleAuto()">🔁 Auto-troca: ON</button>
         <button id="speedBtn" onclick="cycleSpeed()">⚡ 1x</button>
-        <button class="primary" onclick="downloadCurrent()">⬇ Baixar .json</button>
+        <button class="primary" id="downloadBtn" onclick="downloadCurrent()">⬇ Baixar .json</button>
       </div>
     </div>
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -313,7 +362,9 @@ html = f"""<!DOCTYPE html>
 <script>{lottie_js}</script>
 <script>
 const ITEMS = {json.dumps(items_js, separators=(",", ":"))};
+const SKINS = {json.dumps(skins_catalog["skins"], separators=(",", ":"))};
 
+let activeSkinId = "{skins_catalog["default_skin"]}";
 let filtered = [...ITEMS];
 let curIdx = 0;
 let mainAnim = null;
@@ -321,7 +372,7 @@ let playing = true;
 let autoAdvance = true;
 let speedIdx = 1;
 const speeds = [0.5, 1.0, 1.5];
-let bgMode = 0; // 0=white, 1=checkered transparency, 2=dark
+let bgMode = 0;
 const bgClasses = ['', 'bg-check', 'bg-dark'];
 const bgLabels  = ['🎨 Fundo: Branco', '🏁 Fundo: Transparente', '🌙 Fundo: Escuro'];
 
@@ -330,6 +381,47 @@ let autoElapsed = 0;
 let lastTick = performance.now();
 
 const miniAnims = [];
+
+function getActiveSkin() {{
+  return SKINS.find(s => s.id === activeSkinId) || SKINS[0];
+}}
+
+function applyFlowerSkin(rawData, skinId) {{
+  const cloned = JSON.parse(JSON.stringify(rawData));
+  const skin = SKINS.find(s => s.id === skinId) || SKINS[0];
+  if (cloned.layers) {{
+    const florLayer = cloned.layers.find(l => l.nm === 'flor');
+    if (florLayer) {{
+      florLayer.shapes = JSON.parse(JSON.stringify(skin.shapes));
+    }}
+  }}
+  return cloned;
+}}
+
+function renderFlowerPills() {{
+  const box = document.getElementById('flowerPills');
+  box.innerHTML = '';
+  SKINS.forEach(sk => {{
+    const btn = document.createElement('button');
+    btn.className = 'skin-btn' + (sk.id === activeSkinId ? ' active' : '');
+    btn.title = sk.desc;
+    btn.onclick = () => selectSkin(sk.id);
+    btn.innerHTML = `
+      <span class="swatch" style="background:${{sk.swatch}};">
+        <span class="swatch-dot" style="background:${{sk.accent}};"></span>
+      </span>
+      <span>${{sk.name}}</span>
+    `;
+    box.appendChild(btn);
+  }});
+}}
+
+function selectSkin(skinId) {{
+  activeSkinId = skinId;
+  renderFlowerPills();
+  renderGrid();
+  selectItem(curIdx);
+}}
 
 function renderGrid() {{
   miniAnims.forEach(a => a.destroy());
@@ -353,7 +445,7 @@ function renderGrid() {{
       renderer: 'svg',
       loop: true,
       autoplay: playing,
-      animationData: JSON.parse(JSON.stringify(item.data))
+      animationData: applyFlowerSkin(item.data, activeSkinId)
     }});
     anim.setSpeed(speeds[speedIdx]);
     miniAnims.push(anim);
@@ -363,6 +455,7 @@ function renderGrid() {{
 function selectItem(idx) {{
   curIdx = (idx + filtered.length) % filtered.length;
   const item = filtered[curIdx];
+  const skin = getActiveSkin();
 
   if (mainAnim) mainAnim.destroy();
   const stage = document.getElementById('main-stage');
@@ -372,7 +465,7 @@ function selectItem(idx) {{
     renderer: 'svg',
     loop: true,
     autoplay: playing,
-    animationData: JSON.parse(JSON.stringify(item.data))
+    animationData: applyFlowerSkin(item.data, activeSkinId)
   }});
   mainAnim.setSpeed(speeds[speedIdx]);
 
@@ -384,7 +477,7 @@ function selectItem(idx) {{
     <span class="chip">${{item.sizeKB}} KB</span>
     <span class="chip">512×512 · 30 fps</span>
     <span class="chip">Loop ${{item.dur}}</span>
-    <span class="chip">Fundo Transparente</span>
+    <span class="chip skin-chip">${{skin.emoji}} Flor: ${{skin.name}}</span>
   `;
   document.getElementById('counterLabel').textContent = `${{curIdx + 1}} de ${{filtered.length}} · Use ← → no teclado`;
 
@@ -440,10 +533,14 @@ function setFilter(cat, btnEl) {{
 
 function downloadCurrent() {{
   const item = filtered[curIdx];
-  const blob = new Blob([JSON.stringify(item.data)], {{ type: 'application/json' }});
+  const payload = applyFlowerSkin(item.data, activeSkinId);
+  const outName = activeSkinId === 'mandacaru_original'
+    ? item.filename
+    : item.filename.replace('.json', '_' + activeSkinId + '.json');
+  const blob = new Blob([JSON.stringify(payload)], {{ type: 'application/json' }});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url; a.download = item.filename;
+  a.href = url; a.download = outName;
   document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
 }}
@@ -470,6 +567,7 @@ window.addEventListener('keydown', e => {{
   else if (e.key === ' ') {{ e.preventDefault(); togglePlay(); }}
 }});
 
+renderFlowerPills();
 renderGrid();
 selectItem(0);
 requestAnimationFrame(loopTimer);
@@ -480,19 +578,17 @@ requestAnimationFrame(loopTimer);
 with open(INDEX_OUT, "w", encoding="utf-8") as f:
     f.write(html)
 
-# Also sync apresentacao/kaktu_preview.html to match this upgraded player!
 with open(os.path.join(PROJ, "apresentacao", "kaktu_preview.html"), "w", encoding="utf-8") as f:
     f.write(html)
 
-print(f"Wrote interactive player: {INDEX_OUT} ({os.path.getsize(INDEX_OUT)/1024:.1f} KB)")
+print(f"Wrote interactive player with modular flower switcher: {INDEX_OUT} ({os.path.getsize(INDEX_OUT)/1024:.1f} KB)")
 
-# Render a QA screenshot of index.html via headless Edge!
 edge = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 qa_png = os.path.join(VERIFY_DIR, "index_player_qa.png")
 subprocess.run([
     edge, "--headless=new", "--disable-gpu",
     f"--screenshot={qa_png}",
-    "--window-size=1280,960",
+    "--window-size=1280,1040",
     "--hide-scrollbars",
     "--virtual-time-budget=2000",
     f"file:///{INDEX_OUT.replace(os.sep, '/')}"
