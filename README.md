@@ -9,10 +9,28 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Lottie-9%20Anima%C3%A7%C3%B5es-529E96?style=for-the-badge" alt="9 Animações Lottie" />
-  <img src="https://img.shields.io/badge/Fundo-100%25%20Transparente-0E5C53?style=for-the-badge" alt="Fundo Transparente" />
-  <img src="https://img.shields.io/badge/Formato-Vetorial%20512x512-ED965D?style=for-the-badge" alt="Vetorial 512x512" />
-  <img src="https://img.shields.io/badge/Origem-Mandacaru%20Nordestino-F7AC16?style=for-the-badge" alt="Mandacaru Nordestino" />
+  <a href="https://plutoloko.github.io/Mascote-Mandu/">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Abrir%20Leitor%20Interativo-Auto--troca%20%2B%20Download%20.json-0E5C53?style=for-the-badge" alt="Abrir Leitor Interativo" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Lottie-9%20Anima%C3%A7%C3%B5es-529E96?style=flat-square" alt="9 Animações Lottie" />
+  <img src="https://img.shields.io/badge/Fundo-100%25%20Transparente-0E5C53?style=flat-square" alt="Fundo Transparente" />
+  <img src="https://img.shields.io/badge/Formato-Vetorial%20512x512-ED965D?style=flat-square" alt="Vetorial 512x512" />
+  <img src="https://img.shields.io/badge/Origem-Mandacaru%20Nordestino-F7AC16?style=flat-square" alt="Mandacaru Nordestino" />
+</p>
+
+---
+
+## ▶️ Prévia Ao Vivo das 9 Animações
+
+<p align="center">
+  <a href="https://plutoloko.github.io/Mascote-Mandu/">
+    <img src="rig/mandu_showcase.gif" alt="Prévia animada das 9 animações Lottie do Mandu" width="660" />
+  </a>
+  <br/>
+  <em>Clique na imagem acima (ou abra <code>index.html</code>) para usar o <strong>Leitor Interativo</strong> com troca automática, filtros, velocidade, teste de fundo transparente/escuro e download direto de cada <code>.json</code>.</em>
 </p>
 
 ---
@@ -65,7 +83,8 @@ Todas as animações seguem rigorosamente o padrão oficial **Lottie `v5.12.2`**
 
 ```text
 Mascote-Mandu/
-├── README.md                          # Visão geral e catálogo das animações
+├── index.html                         # Leitor interativo (carrossel auto-troca + grade ao vivo — GitHub Pages!)
+├── README.md                          # Visão geral, prévia animada e catálogo das animações
 ├── lottie/                            # Animações .json prontas para produção no app
 │   ├── luminosidade/                  # Sol Pleno, Meia-Sombra, Luz Indireta, Sombra
 │   ├── cuidados/                      # Lembrete de Rega (Sede), Troca de Vaso
