@@ -91,6 +91,15 @@ CATALOG = [
         "dur": "6,0s",
     },
     {
+        "id": "livro_crescimento",
+        "title": "Quem Lê, Cresce! (Livro)",
+        "cat": "cuidados",
+        "catLabel": "🌱 Cuidados",
+        "desc": "Começa só o vasinho lendo; a cada página virada nascem o broto, o cacto completo com espinhos e a flor Mandacaru.",
+        "path": "lottie/cuidados/kaktu_livro_crescimento.json",
+        "dur": "6,0s",
+    },
+    {
         "id": "aceno",
         "title": "Boas-Vindas (Aceno)",
         "cat": "interacoes",
